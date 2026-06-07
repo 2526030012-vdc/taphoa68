@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siêu Thị Mini | Tạp Hóa Tiện Lợi</title>
+    <style>
+        /* MÀU SẮC & BỐ CỤC */
+        :root {
+            --primary: #2ecc71;
+            --dark: #2c3e50;
+            --light: #f4f6f8;
+            --white: #ffffff;
+            --danger: #e74c3c;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        html { scroll-behavior: smooth; } /* Hiệu ứng cuộn mượt */
+        body { background-color: var(--light); color: var(--dark); }
+
+        /* HEADER & BANNER */
+        header { background-color: var(--white); padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 26px; font-weight: bold; color: var(--primary); }
+        .cart-btn { background: var(--primary); color: var(--white); border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold; transition: 0.3s; }
+        .cart-btn:hover { background: #27ae60; transform: scale(1.05); }
+        .hero { background: var(--dark); color: var(--white); text-align: center; padding: 50px 20px; }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 10px; color: var(--primary); }
+
+        /* DANH SÁCH MẶT HÀNG */
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+        .product-card { background: var(--white); border-radius: 8px; padding: 15px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: 0.3s; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
+        .product-img { width: 100%; height: 180px; object-fit: cover; border-radius: 5px; margin-bottom: 15px; }
+        .product-name { font-size: 16px; margin-bottom: 10px; height: 40px; }
+        .product-price { color: var(--danger); font-weight: bold; font-size: 18px; margin-bottom: 15px; }
+        .add-btn { background: var(--dark); color: var(--white); border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; width: 100%; transition: 0.3s; font-weight: bold;}
+        .add-btn:hover { background: var(--primary); }
+
+        /* FORM ĐẶT HÀNG */
+        .checkout-section { background: var(--white); padding: 30px; border-radius: 8px; margin-top: 50px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .checkout-section h2 { margin-bottom: 20px; color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 10px; }
+        #cart-summary { background: var(--light); padding: 15px; border-radius: 5px; margin-bottom: 20px; font-size: 16px; line-height: 1.6; white-space: pre-wrap; border: 1px dashed var(--primary); }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
+        .submit-btn { background: var(--danger); color: var(--white); border: none; padding: 15px 30px; font-size: 18px; font-weight: bold; border-radius: 5px; cursor: pointer; width: 100%; transition: 0.3s;}
+        .submit-btn:hover { background: #c0392b; transform: scale(1.02); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🛒 Siêu Thị Mini</div>
+        <button class="cart-btn" onclick="scrollToCheckout()">Giỏ hàng: <span id="cart-count">0</span> món</button>
+    </header>
+
+    <section class="hero">
+        <h1>Tạp Hóa Thông Minh</h1>
+        <p>Đầy đủ mặt hàng thiết yếu. Đặt online, giao tận nhà!</p>
+    </section>
+
+    <div class="container">
+        <div class="product-grid" id="products-container"></div>
+
+        <div class="checkout-section" id="checkout-area">
+            <h2>📝 Hóa Đơn & Đặt Hàng</h2>
+            <div id="cart-summary">Hiện chưa có sản phẩm nào trong giỏ hàng.</div>
+            
+            <script>var submitted = false;</script>
+            <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(submitted) { alert('Cảm ơn bạn! Đơn hàng đã được gửi thành công.'); window.location.reload(); }"></iframe>
+
+            <form action="https://docs.google.com/forms/d/e/1FAIpQLSeKmN7Ct1zuwz8NFdM4b1dgFbv3WjfWDVfLoJkeryRU5JlddQ/formResponse" method="POST" target="hidden_iframe" onsubmit="submitted=true;">
+                
+                <input type="hidden" name="entry.371622989" id="hidden-cart-data" value="Chưa có món nào">
+                
+                <div class="form-group">
+                    <label>Họ và Tên người nhận:</label>
+                    <input type="text" name="entry.1598214780" required placeholder="Nhập tên của bạn">
+                </div>
+                <div class="form-group">
+                    <label>Số điện thoại:</label>
+                    <input type="tel" name="entry.371753712" required placeholder="Nhập số điện thoại">
+                </div>
+                <div class="form-group">
+                    <label>Địa chỉ giao hàng:</label>
+                    <textarea name="entry.141195764" rows="3" required placeholder="Nhập địa chỉ nhận hàng"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">XÁC NHẬN ĐẶT HÀNG</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Danh sách 20 sản phẩm
+        const products = [
+            { name: "Gạo ST25 (Túi 5kg)", price: 150000, img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=300&q=80" },
+            { name: "Thùng Mì Hảo Hảo (30 gói)", price: 115000, img: "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=300&q=80" },
+            { name: "Dầu Ăn Simply 1 Lít", price: 55000, img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=300&q=80" },
+            { name: "Nước Mắm Nam Ngư", price: 42000, img: "https://images.unsplash.com/photo-1574650578615-5e638429bde5?auto=format&fit=crop&w=300&q=80" },
+            { name: "Nước Tương Chinsu", price: 20000, img: "https://images.unsplash.com/photo-1550983569-42b781e6e44b?auto=format&fit=crop&w=300&q=80" },
+            { name: "Đường Tinh Luyện (1kg)", price: 25000, img: "https://images.unsplash.com/photo-1622485551381-80718501e7db?auto=format&fit=crop&w=300&q=80" },
+            { name: "Muối I-ốt (500g)", price: 6000, img: "https://images.unsplash.com/photo-1606759586175-fb18659b6f84?auto=format&fit=crop&w=300&q=80" },
+            { name: "Sữa Tươi Vinamilk (Lốc 4)", price: 32000, img: "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=300&q=80" },
+            { name: "Trứng Gà (Vỉ 10 quả)", price: 35000, img: "https://images.unsplash.com/photo-1587486913049-53fc88980fdc?auto=format&fit=crop&w=300&q=80" },
+            { name: "Bánh Mì Sandwich", price: 22000, img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=300&q=80" },
+            { name: "Kem Đánh Răng PS", price: 38000, img: "https://images.unsplash.com/photo-1559598467-f8b76c8155d0?auto=format&fit=crop&w=300&q=80" },
+            { name: "Dầu Gội Clear (Chai 340g)", price: 85000, img: "https://images.unsplash.com/photo-1629853900984-7eb356f10c66?auto=format&fit=crop&w=300&q=80" },
+            { name: "Sữa Tắm Lifebuoy", price: 90000, img: "https://images.unsplash.com/photo-1584824486516-0555a07fc511?auto=format&fit=crop&w=300&q=80" },
+            { name: "Bột Giặt OMO (1.2kg)", price: 65000, img: "https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=300&q=80" },
+            { name: "Nước Rửa Chén Sunlight", price: 34000, img: "https://images.unsplash.com/photo-1585421514738-01798e348b17?auto=format&fit=crop&w=300&q=80" },
+            { name: "Giấy Vệ Sinh (Lốc 6 cuộn)", price: 45000, img: "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?auto=format&fit=crop&w=300&q=80" },
+            { name: "Nước Ngọt Coca Cola", price: 10000, img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=300&q=80" },
+            { name: "Bia Tiger (Lon 330ml)", price: 18000, img: "https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=300&q=80" },
+            { name: "Cà Phê G7 (Hộp 21 gói)", price: 55000, img: "https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=300&q=80" },
+            { name: "Bánh Snack Lay's", price: 12000, img: "https://images.unsplash.com/photo-1566478989037-e98747d8d00e?auto=format&fit=crop&w=300&q=80" }
+        ];
+
+        // Định dạng tiền
+        function formatMoney(amount) { return amount.toLocaleString('vi-VN') + "đ"; }
+
+        // In danh sách sản phẩm ra web
+        const container = document.getElementById("products-container");
+        products.forEach((sp) => {
+            const card = `
+                <div class="product-card">
+                    <img src="${sp.img}" alt="${sp.name}" class="product-img">
+                    <h3 class="product-name">${sp.name}</h3>
+                    <p class="product-price">${formatMoney(sp.price)}</p>
+                    <button class="add-btn" onclick="addToCart('${sp.name}', ${sp.price})">Thêm vào giỏ</button>
+                </div>
+            `;
+            container.innerHTML += card;
+        });
+
+        // Chức năng giỏ hàng
+        let cart = [];
+        
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            document.getElementById('cart-count').innerText = cart.length;
+            updateCheckout();
+        }
+
+        function updateCheckout() {
+            if (cart.length === 0) return;
+            let total = 0;
+            let orderText = "🛒 DANH SÁCH MÓN HÀNG CỦA BẠN:\n";
+            orderText += "--------------------------------------\n";
+            cart.forEach((item, index) => {
+                orderText += `${index + 1}. ${item.name} ..... ${formatMoney(item.price)}\n`;
+                total += item.price;
+            });
+            orderText += "--------------------------------------\n";
+            orderText += `💰 TỔNG TIỀN: ${formatMoney(total)}`;
+            
+            document.getElementById("cart-summary").innerText = orderText;
+            document.getElementById("hidden-cart-data").value = orderText;
+        }
+
+        // Bấm giỏ hàng thì cuộn xuống đơn hàng
+        function scrollToCheckout() {
+            if (cart.length === 0) {
+                alert("Giỏ hàng đang trống! Bạn chọn vài món đồ nhé.");
+            } else {
+                document.getElementById('checkout-area').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
